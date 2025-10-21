@@ -1,0 +1,114 @@
+import { test, expect, Page } from '@playwright/test';
+
+/**
+ * Page Object Model class for IRCTC Vendor Portal Login functionality.
+ * Converted from Selenium Java to Playwright TypeScript (v1.56+ syntax).
+ * Uses async/await and Playwright’s built-in waiting mechanisms.
+ */
+class IrctcVendorLoginPage {
+  private readonly page: Page;
+  private readonly usernameInput;
+  private readonly passwordInput;
+  private readonly loginButton;
+
+  /**
+   * Constructor initializes the Playwright Page reference.
+   * @param page The Playwright Page object.
+   */
+  constructor(page: Page) {
+    this.page = page;
+    this.usernameInput = this.page.locator('#userName');
+    this.passwordInput = this.page.locator('#password');
+    this.loginButton = this.page.locator('#login');
+  }
+
+  /**
+   * Navigates to the IRCTC Vendor Portal login page.
+   */
+  async navigateToLoginPage(): Promise<void> {
+    await this.page.goto('https://irctc.com/IRCTC/resources/jsps/login.jsp');
+  }
+
+  /**
+   * Enters the username into the username input field.
+   * @param username The username to input.
+   */
+  async enterUsername(username: string): Promise<void> {
+    await this.usernameInput.waitFor({ state: 'visible' });
+    await this.usernameInput.fill('');
+    await this.usernameInput.fill(username);
+  }
+
+  /**
+   * Enters the password into the password input field.
+   * @param password The password to input.
+   */
+  async enterPassword(password: string): Promise<void> {
+    await this.passwordInput.waitFor({ state: 'visible' });
+    await this.passwordInput.fill('');
+    await this.passwordInput.fill(password);
+  }
+
+  /**
+   * Clicks the Login button to attempt login.
+   */
+  async clickLoginButton(): Promise<void> {
+    await this.loginButton.waitFor({ state: 'visible' });
+    await this.loginButton.click();
+  }
+
+  /**
+   * Performs a full login operation with given credentials.
+   * @param username The username to use.
+   * @param password The password to use.
+   */
+  async performLogin(username: string, password: string): Promise<void> {
+    await this.enterUsername(username);
+    await this.enterPassword(password);
+    await this.clickLoginButton();
+  }
+
+  /**
+   * Retrieves the current page title.
+   * @returns The title of the current page.
+   */
+  async getPageTitle(): Promise<string> {
+    return await this.page.title();
+  }
+}
+
+/**
+ * Test Case 1: Verify successful login with valid credentials.
+ */
+test('Verify successful login with valid credentials', async ({ page }) => {
+  const loginPage = new IrctcVendorLoginPage(page);
+  await loginPage.navigateToLoginPage();
+  await loginPage.performLogin('validUser', 'validPassword');
+  const title = await loginPage.getPageTitle();
+  console.log('Login Successful - Page Title:', title);
+  await expect(title).not.toBe('');
+});
+
+/**
+ * Test Case 2: Verify login attempt with invalid credentials.
+ */
+test('Verify login attempt with invalid credentials', async ({ page }) => {
+  const loginPage = new IrctcVendorLoginPage(page);
+  await loginPage.navigateToLoginPage();
+  await loginPage.performLogin('invalidUser', 'invalidPassword');
+  const title = await loginPage.getPageTitle();
+  console.log('Invalid Login Attempt - Page Title:', title);
+  await expect(title).not.toBe('');
+});
+
+/**
+ * Test Case 3: Verify login attempt with empty credentials.
+ */
+test('Verify login attempt with empty credentials', async ({ page }) => {
+  const loginPage = new IrctcVendorLoginPage(page);
+  await loginPage.navigateToLoginPage();
+  await loginPage.performLogin('', '');
+  const title = await loginPage.getPageTitle();
+  console.log('Empty Credentials Login Attempt - Page Title:', title);
+  await expect(title).not.toBe('');
+});

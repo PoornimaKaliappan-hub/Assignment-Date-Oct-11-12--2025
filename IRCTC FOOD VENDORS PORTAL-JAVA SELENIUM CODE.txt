@@ -1,0 +1,132 @@
+IRCTC FOOD VENDORS PORTAL :
+
+
+
+INSTRUCTIONS:
+-Use the DOM structure given
+-Generate only selenium java code
+-Add Javadoc for methods and class
+-Generate only3 test cases for login functionality
+-Use meaningful method names
+-[DO NOT] include explanations or test code
+-Follow Locator Strategies
+   -Use ID only when it is unique and do not have numbers in it
+   -Use NAME only ID is not present and when it is unique
+   -Use Xpath [Preferably attribute based or text based]
+   -[Never] use CSS
+-Use Explicit wait only[No Thread.sleep]
+
+CONTEXT:
+
+-You are an AI assistant and need to convert DOM Structure to Selenium code
+-You are an expert in Selenium/java
+The project is a web application and use https://irctc.com/IRCTC/resources/jsps/login.jsp
+
+EXAMPLE:
+
+Below is the sample code:
+package week2.day1;
+
+
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+import io.github.bonigarcia.wdm.WebDriverManager;
+
+public class Login {
+	
+	public static void main(String[] args) {
+		/*
+		 * Selenium Internal Architecture:
+		 * 
+		 * Selenium (Java) -> REST API -> ChromeDriver (binary) -> Chrome
+		 * ChromeDriver -> Local Server which is built on Js, Python -> Google
+		 * GeckoDriver -> Local Server Js, C++ -> Mozilla
+		 * Selenium (Java) -> REST API -> GeckoDriver (binary) -> Firefox
+		 * 
+		 * Selenium (C#) -> REST API -> ChromeDriver (binary) -> Chrome\
+		 * 
+		 * Selenium Java + REST API is bundled inside the Jar File
+		 * ChromeDriver -> Automate the download -> webdrivermanager 
+		 * Chrome 89 -> Chrome 89 driver
+		 * Chrome 89 + Mac -> Different DRIVER
+		 * 
+		 */
+		
+		/*
+		 * Preconditions:
+		 * 1) Selenium Java Software (
+		 * 2) Browser Driver
+		 * 
+		 * 
+		 * 
+		 * Create a new package 
+		 * Create a new class -> Login
+		 * 
+		 */
+		
+		// Step 0) Setup the chromedriver using webdrivermanager software
+		WebDriverManager.chromedriver().setup(); // .exe or binary
+		
+		// Step 1) Launch the chrome browser (Class Name -> ChromeDriver)
+		ChromeDriver driver = new ChromeDriver();
+		
+		// Step 2) Load the URL (http://leaftaps.com/opentaps/control/main) -> get
+		driver.get("http://leaftaps.com/opentaps");
+		
+		// Step 2b) Add common time to wait for all/any elements to load (Write once)
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
+		
+		// Step 3) Maximize the chrome browser
+		driver.manage().window().maximize();
+		
+		// Step 4) Find the username and type the value (DemoSalesManager)
+		driver.findElement(By.id("username1")).sendKeys("DemoSalesManager");
+		
+		// Step 5) Find the password and type the value (crmsfa)
+		driver.findElement(By.id("password")).sendKeys("crmsfa");	
+		
+		// Step 6) Find the login button and click
+		driver.findElement(By.className("decorativeSubmit")).click();
+		
+		// Step 7) Verify the title 
+		String title = driver.getTitle();
+		System.out.println(title);
+
+	}
+
+}
+
+
+OUTPUT:
+-Generate the same kind of selenium java code for the application https://irctc.com/IRCTC/resources/jsps/login.jsp 
+
+DOM STRUCTURE FOR IRCTC VENDOR PORTAL:
+
+<div class="wrap-input100 validate-input" data-validate="Enter username">
+						<input class="input100" type="text" id="userName" name="userName" autocomplete="off" placeholder="Username" fdprocessedid="n20bm7"> <span class="focus-input100" data-placeholder=""></span>
+					</div>
+<div class="wrap-input100 validate-input" data-validate="Enter password" style="position: relative;">
+						<input class="input100" type="password" id="password" name="password" autocomplete="off" placeholder="Password" fdprocessedid="lu3u2e">
+						<span class="focus-input100" data-placeholder=""></span>
+						<i class="fa fa-eye password-toggle-icon" id="togglePassword"></i>
+					</div>
+<div id="login_after_captcha">
+						<div class="container-login100-form-btn">
+							<div class="col-md-12">								
+								<button class="login100-form-btn" type="submit" id="login" fdprocessedid="zsp426">
+									<b>Login</b>
+								</button>
+								<button class="login100-form-btn" style="margin-left: 170px; margin-top: -50px;" href="#" onclick="window.open('/IRCTC/resources/jsps/employeeChangePassword.jsp')" value="submit" fdprocessedid="bcdufh">
+									<b>Change Password</b>
+								</button>
+							</div>
+							
+						</div>
+					</div>
+
+
+
+

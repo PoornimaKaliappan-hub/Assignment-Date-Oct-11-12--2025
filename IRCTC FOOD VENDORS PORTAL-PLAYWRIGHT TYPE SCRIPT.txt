@@ -1,0 +1,174 @@
+Goal: Convert Selenium Java code to Playwright TypeScript code
+
+INSTRUCTIONS:
+
+Convert Selenium Java code to Playwright TypeScript using latest Playwright v1.56+ syntax
+
+Maintain exact same test steps and sequence
+
+Use equivalent Playwright locators matching Selenium selectors
+
+Implement proper async/await patterns for Playwright
+
+Replace Selenium WebDriver patterns with Playwright Page patterns
+
+Use Playwright's built-in waiting mechanisms instead of hardcoded sleeps
+
+Add descriptive comments for conversion context
+
+Mark unsupported patterns with "// NOT IMPLEMENTED" comments
+
+Generate only Playwright TypeScript code, not generic TypeScript
+
+Preserve the exact test logic and flow from original Selenium code
+
+Use same locator strategies as in Selenium code
+
+No additional test steps beyond what's in original
+
+CONTEXT:
+-You are an AI assistant to convert Selenium java code to playwright typescript code
+-You are an expert in Selenium/java
+-The project is a web application and use https://irctc.com/IRCTC/resources/jsps/login.jsp
+
+EXAMPLE:
+
+```java
+package irctc.vendorportal.login;
+
+import java.time.Duration;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import io.github.bonigarcia.wdm.WebDriverManager;
+
+/**
+ * Page Object Model class for IRCTC Vendor Portal Login functionality.
+ * Handles login operations and element interactions.
+ */
+public class IrctcVendorLoginPage {
+
+	private WebDriver driver;
+	private WebDriverWait wait;
+
+	// Locators based on provided DOM structure
+	private By usernameInput = By.id("userName");
+	private By passwordInput = By.id("password");
+	private By loginButton = By.id("login");
+
+	/**
+	 * Initializes WebDriver and WebDriverWait for browser interaction.
+	 */
+	public IrctcVendorLoginPage() {
+		WebDriverManager.chromedriver().setup();
+		driver = new ChromeDriver();
+		driver.manage().window().maximize();
+		wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+	}
+
+	/**
+	 * Navigates to the IRCTC Vendor Portal login page.
+	 */
+	public void navigateToLoginPage() {
+		driver.get("https://irctc.com/IRCTC/resources/jsps/login.jsp");
+	}
+
+	/**
+	 * Enters the username into the username field.
+	 * @param username The username to input.
+	 */
+	public void enterUsername(String username) {
+		WebElement usernameField = wait.until(ExpectedConditions.visibilityOfElementLocated(usernameInput));
+		usernameField.clear();
+		usernameField.sendKeys(username);
+	}
+
+	/**
+	 * Enters the password into the password field.
+	 * @param password The password to input.
+	 */
+	public void enterPassword(String password) {
+		WebElement passwordField = wait.until(ExpectedConditions.visibilityOfElementLocated(passwordInput));
+		passwordField.clear();
+		passwordField.sendKeys(password);
+	}
+
+	/**
+	 * Clicks the Login button to attempt login.
+	 */
+	public void clickLoginButton() {
+		WebElement loginBtn = wait.until(ExpectedConditions.elementToBeClickable(loginButton));
+		loginBtn.click();
+	}
+
+	/**
+	 * Performs a full login operation with given credentials.
+	 * @param username The username to use.
+	 * @param password The password to use.
+	 */
+	public void performLogin(String username, String password) {
+		enterUsername(username);
+		enterPassword(password);
+		clickLoginButton();
+	}
+
+	/**
+	 * Retrieves the current page title.
+	 * @return The title of the current page.
+	 */
+	public String getPageTitle() {
+		return driver.getTitle();
+	}
+
+	/**
+	 * Closes the browser instance.
+	 */
+	public void closeBrowser() {
+		if (driver != null) {
+			driver.quit();
+		}
+	}
+
+	/**
+	 * Test Case 1: Verify successful login with valid credentials.
+	 */
+	public void testSuccessfulLogin() {
+		navigateToLoginPage();
+		performLogin("validUser", "validPassword");
+		String title = getPageTitle();
+		System.out.println("Login Successful - Page Title: " + title);
+		closeBrowser();
+	}
+
+	/**
+	 * Test Case 2: Verify login attempt with invalid credentials.
+	 */
+	public void testInvalidLogin() {
+		navigateToLoginPage();
+		performLogin("invalidUser", "invalidPassword");
+		String title = getPageTitle();
+		System.out.println("Invalid Login Attempt - Page Title: " + title);
+		closeBrowser();
+	}
+
+	/**
+	 * Test Case 3: Verify login attempt with empty credentials.
+	 */
+	public void testEmptyCredentialsLogin() {
+		navigateToLoginPage();
+		performLogin("", "");
+		String title = getPageTitle();
+		System.out.println("Empty Credentials Login Attempt - Page Title: " + title);
+		closeBrowser();
+	}
+}
+```
+
+OUTPUT:
+
+-Generate Playwright typescript  for above selenium java code and follow strictly coding principles
+
+
